@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms Guardian</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #1e1e2e 0%, #2d2d3d 100%);
+      color: #e0e0e0;
+      min-height: 200px;
+    }
+    
+    .header {
+      padding: 16px;
+      background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .header .logo {
+      font-size: 28px;
+    }
+    
+    .header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      color: white;
+    }
+    
+    .header .tagline {
+      font-size: 11px;
+      opacity: 0.9;
+      color: white;
+    }
+    
+    .content {
+      padding: 16px;
+    }
+    
+    .status-card {
+      background: #2d2d3d;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border: 1px solid #3d3d4d;
+    }
+    
+    .status-card.risk-high {
+      border-color: #dc2626;
+      background: linear-gradient(135deg, #2d2d3d 0%, #3d1f1f 100%);
+    }
+    
+    .status-card.risk-medium {
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, #2d2d3d 0%, #3d3520 100%);
+    }
+    
+    .status-card.risk-low {
+      border-color: #16a34a;
+      background: linear-gradient(135deg, #2d2d3d 0%, #1f3d2a 100%);
+    }
+    
+    .risk-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    
+    .risk-badge.high {
+      background: #dc2626;
+      color: white;
+    }
+    
+    .risk-badge.medium {
+      background: #f59e0b;
+      color: #1a1a1a;
+    }
+    
+    .risk-badge.low {
+      background: #16a34a;
+      color: white;
+    }
+    
+    .risk-badge.none {
+      background: #6b7280;
+      color: white;
+    }
+    
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    
+    .stat {
+      text-align: center;
+      padding: 8px;
+      background: #1e1e2e;
+      border-radius: 8px;
+    }
+    
+    .stat-number {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    
+    .stat-label {
+      font-size: 10px;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .stat.good .stat-number { color: #16a34a; }
+    .stat.bad .stat-number { color: #dc2626; }
+    .stat.neutral .stat-number { color: #9ca3af; }
+    
+    .red-flags {
+      margin-top: 12px;
+    }
+    
+    .red-flag {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid #3d3d4d;
+    }
+    
+    .red-flag:last-child {
+      border-bottom: none;
+    }
+    
+    .red-flag-icon {
+      font-size: 14px;
+      margin-top: 2px;
+    }
+    
+    .red-flag-text {
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    
+    .red-flag-title {
+      font-weight: 600;
+      color: #fca5a5;
+    }
+    
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+    
+    .btn-secondary {
+      background: #3d3d4d;
+      color: #e0e0e0;
+    }
+    
+    .btn-secondary:hover {
+      background: #4d4d5d;
+    }
+    
+    .no-analysis {
+      text-align: center;
+      padding: 20px;
+      color: #9ca3af;
+    }
+    
+    .no-analysis p {
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    
+    .loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+      color: #9ca3af;
+    }
+    
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid #3d3d4d;
+      border-top-color: #3b82f6;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 12px;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .page-info {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-top: 8px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 0 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="logo">🛡️</span>
+    <div>
+      <h1>Terms Guardian</h1>
+      <div class="tagline">Know what you're agreeing to</div>
+    </div>
+  </div>
+  
+  <div class="content" id="content">
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <div>Checking page...</div>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
